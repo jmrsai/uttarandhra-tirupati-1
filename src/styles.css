@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Lato:wght@300;400;700;900&display=swap');
+
+:root {
+  /* TTD Official Palette */
+  --ttd-maroon: #681218; /* Deeper, rich maroon */
+  --ttd-gold: #D4AF37;   /* Metallic gold */
+  --ttd-saffron: #FF9933;
+  --ttd-offwhite: #FFF8E7; /* Creamy background */
+  
+  --primary-color: var(--ttd-maroon);
+  --secondary-color: var(--ttd-gold);
+  --accent-color: var(--ttd-saffron);
+  --background-color: var(--ttd-offwhite);
+  --text-primary: #2c1810;
+  --border-radius: 8px;
+}
+
+body { 
+  font-family: 'Lato', sans-serif; 
+  margin: 0;
+  padding: 0;
+  background-color: var(--background-color); 
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .serif-font, .heading-font { 
+  font-family: 'Cinzel', serif; 
+}
+
+/* TTD Specific Utilities */
+.bg-ttd-maroon { background-color: var(--ttd-maroon); color: white; }
+.text-ttd-maroon { color: var(--ttd-maroon); }
+.bg-ttd-gold { background-color: var(--ttd-gold); color: #2c1810; }
+.text-ttd-gold { color: var(--ttd-gold); }
+
+/* Gradients suitable for TTD theme */
+.bg-gradient-ttd {
+  background: linear-gradient(135deg, #681218 0%, #8B0000 100%);
+}
+
+.bg-gradient-gold {
+  background: linear-gradient(to right, #D4AF37, #FDB931, #D4AF37);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+  display: inline-block;
+  padding-left: 100%;
+}
+
+/* Divine Particles Canvas */
+#divine-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ttd-maroon); 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #500000; 
+}
+
+/* Print Styles */
+@media print {
+  body * { visibility: hidden; }
+  .print-ticket, .print-ticket * { visibility: visible; }
+  .print-ticket {
+    position: absolute; left: 0; top: 0; width: 100%;
+    margin: 0; padding: 20px; box-shadow: none !important; border: 2px solid #000;
+  }
+  nav, footer, header, .no-print { display: none !important; }
+}
